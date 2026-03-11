@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quad Cortex Preset Recommender</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">
+        <div class="qc-icon">QC</div>
+        <div>
+          <h1>Quad Cortex Preset Recommender</h1>
+          <p class="subtitle">Get tone-matched signal chains for any song</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="search-section">
+        <div class="search-box">
+          <input type="text" id="songInput" placeholder="Enter a song (e.g. 'Comfortably Numb - Pink Floyd')" autocomplete="off">
+          <button id="searchBtn">Get Preset</button>
+        </div>
+        <div class="suggestions" id="suggestions"></div>
+      </section>
+
+      <section class="results-section" id="resultsSection" style="display:none;">
+        <div class="song-info" id="songInfo"></div>
+
+        <div class="instrument-tabs">
+          <button class="tab active" data-instrument="guitar">Guitar</button>
+          <button class="tab" data-instrument="bass">Bass</button>
+        </div>
+
+        <div class="signal-chain-container">
+          <h3 class="chain-label">Signal Chain</h3>
+          <div class="signal-chain" id="signalChain"></div>
+        </div>
+
+        <div class="node-detail-panel" id="nodeDetail" style="display:none;">
+          <div class="detail-header">
+            <h3 id="detailTitle"></h3>
+            <button class="close-detail" id="closeDetail">&times;</button>
+          </div>
+          <div class="detail-body" id="detailBody"></div>
+        </div>
+
+        <div class="preset-notes" id="presetNotes"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Tone recommendations are approximate starting points. Adjust to taste and your specific gear.</p>
+    </footer>
+  </div>
+
+  <script src="presets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
